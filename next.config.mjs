@@ -1,3 +1,5 @@
+const isDev = process.env.NODE_ENV !== "production";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -28,7 +30,8 @@ const nextConfig = {
             value: [
               "default-src 'self'",
               // يسمح بسكربتات Next المضمّنة (لا حماية XSS إضافية للسكربتات — يتطلب نونس + توليد ديناميكي)
-              "script-src 'self' 'unsafe-inline'",
+              // وضع التطوير فقط: Next dev يحتاج eval لـ React Refresh، وبدونه لا تعمل الصفحات (تبقى على الهيكل)
+              isDev ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self' 'unsafe-inline'",
               "style-src 'self' 'unsafe-inline'",
               // images.unsplash.com يطابق remotePatterns في next.config (صور مقترحة للوحة الإدارة)
               "img-src 'self' blob: data: https://images.unsplash.com",
